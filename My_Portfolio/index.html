@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Junior Web Developer</title>
+
+    <style>
+
+        :root {
+            color-scheme: dark;
+            --bg: #171416;
+            --surface: #211B1C;
+            --surface-light: #2C2324;
+            --secondary: #AAAEB5;
+            --text: #E5DFD5;
+            --muted: #A69A98;
+            --primary: #783D43;
+            --primary-hover: #94545A; 
+            --border: rgba(170, 174, 181, 0.18);
+            --shadow: rgba(0, 0, 0, 0.35);
+        }
+        
+        /*For light mode*/
+        body.light-mode {
+            color-scheme: light;
+            --bg: #F0ECE7;
+            --surface: #FAF7F3;
+            --surface-light: #E7DFD8;
+            --secondary: #71666A;
+            --text: #382820;
+            --muted: #776C69;
+            --primary: #783D43;
+            --primary-hover: #94545A; 
+            --border: rgba(56, 40, 32, 0.15);
+            --shadow: rgba(56, 40, 32, 0.10);
+        }
+        html {scroll-behavior: smooth;}
+        section {scroll-margin-top: 90px;}
+
+        html {scroll-behavior: smooth;}
+        body{
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: 0.3s;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .section {padding: 80px 0;}
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .nightlight {color: var(--primary);}
+
+        /*Navigation Bar*/
+
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+        .nav-links a {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text);
+            transition: color 0.3s ease;
+        }
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: -6px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover {color: var(--secondary)}
+        .nav-links a:hover::after {width: 100%;}
+
+        .nav-links a:focus-visible {
+            outline: 2px solid var(--secondary);
+            outline-offset: 5px;
+            border-radius: 2px;
+        }
+        #theme-toggle {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            padding: 9px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        /*Hero*/
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            min-height: 520px;
+        }
+        .hero-text {flex: 1;}
+        .hero-text h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+        .hero-text p {
+            color: var(--muted);
+            max-width: 520px;
+            margin-bottom: 25px;
+        }
+        .role {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-image img {
+            width: 300px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 25px;
+            background: var(--border);
+        }
+        .hero-image {
+            position: relative;
+            isolation: isolate;
+        }
+        .hero-image::before {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(170, 174, 181, 0.35);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(120, 61, 67, 0.28), transparent 70%);
+            filter: blur(25px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+        }
+        .hero-image img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            border: 1px solid rgba(170, 174, 181, 0.35);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            transition: transform 0.4s ease;
+        }
+        .hero-image img:hover {transform: scale(1.025);}
+
+        /*Highlight text*/
+        .highlight {color: var(--secondary);}
+
+        /*Main button*/
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #FFFFFF;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-right: 8px;
+            transition: 0.3s ease;
+        }
+        .btn-hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /*About*/
+        .about-content {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        /*Skills*/
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .skill-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+        .skill-card h3 {margin-bottom: 15px;}
+
+        /*Tags*/
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            display: inline-block;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--secondary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /*My project*/
+        .projects-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            max-width: 850px;
+            margin: auto;
+            gap: 20px;
+        }
+        .project-card {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px var(--shadow);
+        }
+        .project-image {
+            height: 250px;
+            background:
+                radial-gradient(circle at 70% 30%, rgba(170, 174, 181, 0.2), transparent 40%), 
+                linear-gradient(135deg, #171416, #382820, #783D43);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #E5DFD5;
+        }
+        .project-number {
+            font-family: Georgia, serif;
+            font-size: 64px;
+            opacity: 0.85;
+        }
+        .project-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #AAAEB5;
+        }
+        .project-info {padding: 28px;}
+        .project-info h3 {margin: 0 0 12px;}
+        .project-info p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 10px 0 20px;
+        }
+        .project-status {
+            display: inline-block;
+            color: var(--secondary);
+            border: 1px solid var(--border);
+            background: var(--surface-light);
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /*Contact*/
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        .contact-box p {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+        }
+        .contact-box textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .contact-box button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .social-links {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .social-links a { 
+            color: var(--primary);
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        /*Footer cuz why not*/
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /*Responsive*/
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 10px;
+                font-size: 13px;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 50px 0;
+            }
+            .hero-image img {
+                width: 230px;
+                height: 260px;
+            }
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-image::before {
+                width: 270px;
+                height: 270px;
+            }
+            .hero-image::after {
+                width: 220px;
+                height: 220px;
+            }
+            .skills-container,
+            .projects-container {grid-template-columns: 1fr;}
+            .project-card {grid-template-columns: 1fr;}
+            .project-image {min-height: 150px;}
+            .section {padding: 55px 0;}
+        }
+        @media (max-width: 420px) {
+            .nav-links {
+                gap: 7px;
+                font-size: 11px;
+            }
+            .logo {font-size: 16px;}
+            #theme-toggle {padding: 7px;}
+        }
+    </style>   
+</head>
+
+<body>
+    <!--Navigation Bar-->
+    <nav>
+        <div class="container navbar">
+            <div class="logo">My<span class="highlight">Portfolio.</span></div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+
+                <button id="theme-toggle" onclick="toggleTheme()">
+                     🌙
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero-->
+     <header class="container hero">
+        <div class="hero-text">
+            <span class="role">Hello, I'm</span>
+            <h1>Zazkia Arum Zalina</h1>
+            <h2>Aspiring <span class="highlight">Programmer and Artist</span></h2>
+            <p>
+                A high school student who has interest in many subjects
+            </p>
+
+            <a href="#projects" class="btn">Lihat Project</a>
+            <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="Oc illustration.jpeg" alt="Avatar illustration">
+        </div>
+     </header>
+
+     <!--About-->
+     <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About <span class="highlight">Me</span></h2>
+            <div class="about-content">
+                <p>
+                    I'm a high school IT student with interest in programming 
+                    and digital art. Currently, i'm developing my programming foundations
+                    through Python, HTML, and such. While exploring my passion 
+                    for illustration.
+                    
+                    I'm particularly interested in Game Development and Animation. 
+                    I'm always eager to learn new things, experimenting with 
+                    different programming languages, and turned my ideas 
+                    into something tangible.
+                </p>
+            </div>
+        </div>
+     </section>
+
+     <!--Skills-->
+     <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">My <span class="highlight">Skills</span></h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">Javascript</span>
+                        <span class="tag">Responsive Design</span>
+                        <span class="tag">Python</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Tools</h3>
+                    <div class="tags">
+                        <span class="tag">VSCode</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">GitHub</span>
+                        <span class="tag">Figma</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Other Skills</h3>
+                    <div class="tags">
+                        <span class="tag">Problem-Solving</span>
+                        <span class="tag">Teamwork</span>
+                        <span class="tag">Communication</span>
+                        <span class="tag">Self-Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </section>
+
+     <!--Projects-->
+     <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">My <span class="highlight">Projects</span></h2>
+            <div class="projects-container">
+                <article class="project-card">
+                    <div class="project-image"><span class="project-number">01</span>
+                                                <span class="project-label">Personal Project</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-status">In Development</span>
+
+                        <h3>Student Protocol</h3>
+                        <p>
+                            A gamified learning app concept 
+                            inspired by Twisted Wonderland. Combining immersive
+                            game-inspired system with actual education subject 
+                            and content.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Education</span>
+                            <span class="tag">Gamification</span>
+                            <span class="tag">Python</span>
+                        </div>          
+                    </div>
+                </article>
+            </div>
+
+                <div class="project-card">
+                    <div class="project-image">03</div>
+                    <div class="project-info">
+                        <h3>Landing Page</h3>
+                        <p>
+                            Website landing page responsif dengan
+                            desain yang sederhana dan modern.
+                        </p>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <br><br>             
+                        <a href="#">View Project →</a>           
+                    </div>
+                </div>
+            </div>
+        </div>
+     </section>
+
+     <!--Contact-->
+     <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+            <div class="contact-box">
+                        <p>
+                            Tertarik untuk bekerja sama atau ingin
+                            berdiskusi terkait peluang kerja?
+                            Silahkan hubungi saya! 
+                        </p>
+                        <form id="contact-form">
+                            <input
+                            type="text"
+                            id="name"
+                            placeholder="Nama kamu"
+                            required>
+                            <input
+                            type="email"
+                            id="email"
+                            placeholder="Email kamu"
+                            required>
+                            <textarea
+                                id="message"
+                                placeholder="Tulis pesan..."
+                                required
+                            ></textarea>
+
+                            <button type="submit" class="btn">
+                                Kirim Pesan via Whatsapp
+                            </button>
+                        </form>
+
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/zazkia-arum-zalina-a60679389/"
+                            target="_blank">
+                                LinkedIn
+                            </a>
+                            <a href="https://github.com/mx-zerika"
+                            target="_blank">
+                                Github
+                            </a>
+                        </div>
+                    </div>
+                </div>
+     </section>
+
+     <!--Footer-->
+     <footer>
+        <p>
+            © 2026 Zazkia Arum Zalina.
+            Built with HTML, CSS & JavaScript.            
+        </p>
+     </footer>
+
+     <!-- JavaScript-->
+      <script>
+        // Dark Mode
+        function applyTheme(theme) {
+            document.body.classList.toggle("light-mode", 
+            theme == "light");
+            const button = document.getElementById("theme-toggle");
+
+            if (button) {
+                button.innerHTML = theme === "light" ? "☀️" : "🌙";
+            }
+        }
+
+        function toggleTheme() {
+            const isLightMode = document.body.classList.contains("light-mode");
+            const newTheme = isLightMode ? "dark" : "light";
+            localStorage.setItem("portfolio-theme", newTheme);
+            applyTheme(newTheme);
+        }
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        applyTheme(savedTheme || "dark");
+
+        // Contact form to Whatsapp
+        document.getElementById("contact-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const message = document.getElementById("message").value;
+            const phone = "6283104186965";
+
+            const text = 
+            "Halo, saya " + name +
+            "\nEmail: " + email +
+            "\nPesan: " + message;
+
+            const whatsappURL =
+                "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+            window.open(whatsappURL, "__blank");
+        })
+      </script>
+</body>
+</html>
